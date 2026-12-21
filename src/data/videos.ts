@@ -736,7 +736,7 @@ export const VIDEOS: VideoResource[] = [
     videoId: null,
     verified: false,
     searchQuery: 'Peter Martin trio comping behind soloist jazz piano bass drums role',
-    takeaway: '베이스가 루트를 맡는 전제에서 왼손을 비우고, 오른손 화음으로만 반응할 수 있다.',
+    takeaway: '베이스가 루트를 맡을 때 피아노가 무엇을 덜 치는지 눈여겨본다.',
     lang: 'en',
     relatedModules: ['m-l7-04-trio-comping'],
   },
