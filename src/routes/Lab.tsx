@@ -368,28 +368,44 @@ function ChordExplorer() {
 function Metronome() {
   const { state, update } = useApp();
   const [running, setRunning] = useState(false);
-  const [mode, setMode] = useState<'24' | 'all' | '1'>('24');
+  const [params] = useSearchParams();
+  const [mode, setMode] = useState<'24' | 'all' | '1'>(params.get('subdivision') === 'triplet' ? 'all' : '24');
   const [swing, setSwing] = useState(1);
+  // 강의 드릴 링크 ?meter=5-4 · ?subdivision=triplet · ?bpm=120 을 그대로 연다(L6-5 변박 · 메트릭 모듈레이션)
+  const [meter, setMeter] = useState(() => {
+    const n = Number(params.get('meter')?.split('-')[0]);
+    return n >= 2 && n <= 9 ? n : 4;
+  });
+  const [triplet, setTriplet] = useState(params.get('subdivision') === 'triplet');
   const ref = useRef<AudioTransport | null>(null);
   const bpm = state.settings.bpm;
 
-  useEffect(() => () => { ref.current?.stop(); }, []);
+  useEffect(() => {
+    const b = Number(params.get('bpm'));
+    if (b >= 40 && b <= 280 && b !== state.settings.bpm) update((s) => ({ ...s, settings: { ...s.settings, bpm: b } }));
+    return () => { ref.current?.stop(); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const stop = () => { ref.current?.stop(); ref.current = null; setRunning(false); };
 
   const toggle = () => {
-    if (running) { ref.current?.stop(); ref.current = null; setRunning(false); return; }
+    if (running) { stop(); return; }
     ensureAudio();
     const sr = swingRatio(bpm, swing);
     const t = new AudioTransport({
-      bpm, beatsPerBar: 4,
+      bpm, beatsPerBar: meter,
       getBar: () => {
         const ev: ScheduledEvent[] = [];
-        for (let b = 0; b < 4; b++) {
+        for (let b = 0; b < meter; b++) {
           const on = mode === 'all' ? true : mode === '1' ? b === 0 : b % 2 === 1;
           const inst: Instrument = b === 0 && mode !== '24' ? 'clickAccent' : 'click';
           if (on) ev.push({ beat: b, inst, freq: 0, duration: 0.1, velocity: 1 });
         }
-        if (mode === 'all' && swing > 0) {
-          for (let b = 0; b < 4; b++) ev.push({ beat: b + sr, inst: 'click', freq: 0, duration: 0.08, velocity: 0.45 });
+        if (triplet) {
+          for (let b = 0; b < meter; b++) for (const f of [1 / 3, 2 / 3]) ev.push({ beat: b + f, inst: 'click', freq: 0, duration: 0.06, velocity: 0.35 });
+        } else if (mode === 'all' && swing > 0) {
+          for (let b = 0; b < meter; b++) ev.push({ beat: b + sr, inst: 'click', freq: 0, duration: 0.08, velocity: 0.45 });
         }
         return ev;
       },
@@ -415,7 +431,13 @@ function Metronome() {
           <button className="chip" aria-pressed={mode === 'all'} onClick={() => setMode('all')}>4박 전부</button>
           <button className="chip" aria-pressed={mode === '1'} onClick={() => setMode('1')}>1박만 (고급)</button>
         </div>
-        {mode === 'all' && (
+        <div className="chips" aria-label="박자">
+          {[3, 4, 5, 6, 7].map((n) => (
+            <button key={n} className="chip" aria-pressed={meter === n} onClick={() => { stop(); setMeter(n); }}>{n}/4</button>
+          ))}
+          <button className="chip" aria-pressed={triplet} onClick={() => { stop(); setTriplet((v) => !v); }}>3연음 분할</button>
+        </div>
+        {mode === 'all' && !triplet && (
           <div className="field">
             <label htmlFor="mswing">스윙 8분음표 <span className="mono">{Math.round(swing * 100)}%</span></label>
             <input id="mswing" type="range" min={0} max={1} step={0.05} value={swing}
