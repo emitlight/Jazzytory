@@ -125,6 +125,7 @@ export function walkBar(
         .sort((a, b2) => Math.abs(a - cur) - Math.abs(b2 - cur));
       cur = candidates[0] ?? cur;
     } else {
+      const before = cur;
       const tones = chordToneMidis(chord, cur);
       const direction = cur > (BASS_LO + BASS_HI) / 2 ? -1 : 1;
       const opts = tones
@@ -134,6 +135,9 @@ export function walkBar(
       if (opts.length && Math.random() < 0.25) cur = opts[0] + direction * 0 + (Math.random() < 0.5 ? -1 : 1);
       else cur = opts[0] ?? cur + direction * 2;
       cur = fold(cur);
+      // 마디 안에서 코드가 바뀌는 박은 그 코드의 근음 — V7→I 도약 · subV7 반음 하행이 들려야 한다.
+      // 위의 난수는 그대로 소비해 같은 시드의 다른 마디 결과가 바뀌지 않게 한다.
+      if (twoChords && symbol !== chordAtBeat(bar, b - 1)) cur = nearest(chord.root, before);
     }
     line.push(cur);
   }
@@ -169,6 +173,10 @@ export interface PlayalongOptions {
   transpose?: number;
   /** 컴핑 밀도 0~1 — 낮을수록 많이 쉰다 */
   compDensity?: number;
+  /** 컴핑 리듬 고정(교재 예시용) — 주면 무작위 패턴 대신 이 리듬만 친다 */
+  compRhythm?: (bar: FlatBar) => [number, number][];
+  /** 컴핑 보이싱 고정 — 없으면 마디마다 루트리스 A · B 를 번갈아 */
+  compStyle?: 'rootless-a' | 'rootless-b';
   volume?: { bass: number; piano: number; drums: number };
 }
 
@@ -249,7 +257,8 @@ export function buildPlayalong(bars: FlatBar[], opts: PlayalongOptions): Playalo
     if (opts.piano) {
       const patternIdx = Math.floor(Math.random() * COMP_PATTERNS.length);
       const shouldPlay = Math.random() < density;
-      const pattern = shouldPlay ? COMP_PATTERNS[patternIdx] : [];
+      // 리듬을 고정해도 위의 난수는 소비해 같은 시드의 베이스 · 드럼이 바뀌지 않게 한다
+      const pattern = opts.compRhythm ? opts.compRhythm(bar) : shouldPlay ? COMP_PATTERNS[patternIdx] : [];
       for (const [pos, len] of pattern) {
         const beatInt = Math.floor(pos);
         const off = pos - beatInt;
@@ -258,7 +267,7 @@ export function buildPlayalong(bars: FlatBar[], opts: PlayalongOptions): Playalo
         const symbol = chordAtBeat(bar, Math.min(beatsPerBar - 1, Math.floor(actual)));
         const chord = parseChord(symbol);
         if (!chord) continue;
-        const style = index % 2 === 0 ? 'rootless-a' : 'rootless-b';
+        const style = opts.compStyle ?? (index % 2 === 0 ? 'rootless-a' : 'rootless-b');
         const v = makeVoicing(chord, style, { targetBottom: 52 });
         v.notes.forEach((n, i) => {
           events.push({
