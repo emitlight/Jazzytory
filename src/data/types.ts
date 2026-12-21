@@ -159,6 +159,8 @@ export interface ConceptExample {
   voicing?: VoicingStyleId;
   /** 코드마다 다른 보이싱(A · B 교대처럼) — 있으면 voicing 보다 우선 */
   voicings?: VoicingStyleId[];
+  /** 어퍼 스트럭처 예시에서 코드마다 오른손에 얹을 메이저 트라이어드 근음(null = 코드 성질로 자동) */
+  upperTriads?: (string | null)[];
   caption?: string;
 }
 

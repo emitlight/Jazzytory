@@ -7,7 +7,7 @@
  */
 
 import {
-  type Chord, type Note, degreeFrom, toMidi, midiToNote, noteName, parseChord,
+  type Chord, type Note, degreeFrom, toMidi, midiToNote, noteName, parseChord, parseNoteName,
 } from './theory';
 import type { VoicingStyleId } from '../data/types';
 
@@ -139,7 +139,11 @@ export interface VoicingOptions {
   targetBottom?: number;
   /** 블록 코드용 멜로디 음 */
   melody?: Note;
+  /** 어퍼 스트럭처의 오른손 메이저 트라이어드 근음(예: 'Db') — 없으면 코드 성질로 고른다 */
+  upperTriad?: string;
 }
+
+const TENSION_BY_SEMI = ['R', 'b9', '9', '#9', '3', '11', '#11', '5', 'b13', '13', 'b7', '7'];
 
 export function makeVoicing(chord: Chord, style: VoicingStyleId, opts: VoicingOptions = {}): Voicing {
   const meta = VOICING_META[style];
@@ -224,6 +228,21 @@ export function makeVoicing(chord: Chord, style: VoicingStyleId, opts: VoicingOp
       else if (chord.quality === 'maj7') triad = [{ degree: 9, alter: 0 }, { degree: 11, alter: 1 }, { degree: 13, alter: 0 }];
       else triad = [{ degree: 9, alter: 0 }, { degree: 11, alter: 0 }, { degree: 13, alter: 0 }];
       const rhBottom = Math.max(toMidi(lh[lh.length - 1].note) + 2, C4);
+      const usRoot = opts.upperTriad ? parseNoteName(opts.upperTriad) : null;
+      if (usRoot) {
+        // 지정한 메이저 트라이어드(근음 · 장3도 · 완전5도)를 왼손 위에 원위치로 쌓는다
+        const rh: VoicedNote[] = [];
+        let prev = rhBottom - 1;
+        [1, 3, 5].forEach((deg, i) => {
+          const raw = degreeFrom(usRoot, deg, 0);
+          const placed = i === 0 ? placeInRange(raw, rhBottom, rhBottom + 11) : stackAbove(raw, prev);
+          prev = toMidi(placed);
+          const semi = (((toMidi(placed) - toMidi(chord.root)) % 12) + 12) % 12;
+          rh.push({ note: placed, role: TENSION_BY_SEMI[semi], hand: 'R' });
+        });
+        notes = [...lh, ...rh];
+        break;
+      }
       const rh = build(chord, triad, ['R', 'R', 'R'], rhBottom);
       notes = [...lh, ...rh];
       break;

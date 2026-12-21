@@ -573,7 +573,7 @@ export const VIDEOS: VideoResource[] = [
     videoId: 'K7y1Bssd0f4',
     verified: true,
     searchQuery: 'PianoGroove upper structure triads altered dominant voicings jazz piano',
-    takeaway: '왼손에 `G7` 의 3음·7음을 두고 오른손에 A·B·Db 트라이어드를 얹어 세 가지 색을 골라 쓸 수 있다.',
+    takeaway: '왼손에 `G7` 의 3음·7음을 두고 오른손 트라이어드를 바꿔 얹으며 얼터드 색을 골라 쓸 수 있다.',
     prereq: '가이드 톤 보이싱, 텐션 번호 체계',
     lang: 'en',
     relatedModules: ['m-l5-03-upper-structures'],

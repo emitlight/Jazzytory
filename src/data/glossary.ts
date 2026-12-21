@@ -523,7 +523,7 @@ export const GLOSSARY: GlossaryEntry[] = [
     aka: ['어퍼 스트럭처', 'US'],
     definition:
       '아래에 가이드 톤을 두고 위에 다른 조의 트라이어드를 얹어 텐션을 한꺼번에 만드는 기법. 오른손이 단순한 트라이어드이므로, 복잡한 얼터드 화음을 쉽게 잡는 지름길이다.',
-    example: '`G7` 아래 B-F, 위에 A 트라이어드 → 9·#11·13 / Db 트라이어드 → b9·#11·b13',
+    example: '`G7` 아래 B-F, 위에 A 트라이어드 → 9·#11·13 / Db 트라이어드 → #11·b7·b9',
     relatedModules: ['m-l5-03-upper-structures', 'm-l6-06-contemporary-voicings'],
   },
   {

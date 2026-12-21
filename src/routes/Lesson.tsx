@@ -281,6 +281,7 @@ export default function Lesson() {
                                 keyOf={ex.key}
                                 nextSymbol={ex.chords[j + 1]}
                                 voicingStyle={ex.voicings?.[j] ?? ex.voicing ?? 'shell-a'}
+                                upperTriad={ex.upperTriads?.[j] ?? undefined}
                               />
                             </div>
                           ))}

@@ -10,11 +10,13 @@ interface Props {
   keyOf?: string;
   nextSymbol?: string;
   voicingStyle?: VoicingStyleId;
+  /** 어퍼 스트럭처 오른손 트라이어드 근음(예: 'Db') */
+  upperTriad?: string;
   /** 스케일 모드로 볼지 보이싱 모드로 볼지 */
   view?: 'voicing' | 'scale';
 }
 
-export default function ChordInspector({ symbol, keyOf, nextSymbol, voicingStyle = 'rootless-a', view = 'voicing' }: Props) {
+export default function ChordInspector({ symbol, keyOf, nextSymbol, voicingStyle = 'rootless-a', upperTriad, view = 'voicing' }: Props) {
   const data = useMemo(() => {
     const chord = parseChord(symbol);
     if (!chord) return null;
@@ -22,9 +24,9 @@ export default function ChordInspector({ symbol, keyOf, nextSymbol, voicingStyle
     const keyMode = keyOf && /[-m]$/i.test(keyOf) ? 'minor' as const : 'major' as const;
     const next = nextSymbol ? parseChord(nextSymbol) ?? undefined : undefined;
     const cs = chordScale(chord, { keyRoot, keyMode, next });
-    const voicing = makeVoicing(chord, voicingStyle);
+    const voicing = makeVoicing(chord, voicingStyle, { upperTriad });
     return { chord, cs, voicing };
-  }, [symbol, keyOf, nextSymbol, voicingStyle]);
+  }, [symbol, keyOf, nextSymbol, voicingStyle, upperTriad]);
 
   if (!data) {
     return <div className="note note-warn">코드 심볼 <code>{symbol}</code> 을 해석하지 못했습니다.</div>;

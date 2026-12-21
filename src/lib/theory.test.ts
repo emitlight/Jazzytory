@@ -456,3 +456,17 @@ describe('괄호 텐션', () => {
     expect(parseChord('C7(b9,#11)')?.tensionLabels).toEqual(['b9', '#11']);
   });
 });
+
+describe('어퍼 스트럭처 트라이어드 지정', () => {
+  const rhRoles = (sym: string, triad: string) =>
+    makeVoicing(parseChord(sym)!, 'upper-structure', { upperTriad: triad }).notes.filter((n) => n.hand === 'R').map((n) => n.role);
+  it('C7 위 네 가지 US 의 텐션 이름', () => {
+    expect(rhRoles('C7', 'D')).toEqual(['9', '#11', '13']);
+    expect(rhRoles('C7', 'Db')).toEqual(['b9', '11', 'b13']);
+    expect(rhRoles('C7', 'Ab')).toEqual(['b13', 'R', '#9']);
+    expect(rhRoles('C7', 'F#')).toEqual(['#11', 'b7', 'b9']);
+  });
+  it('G7 위 Db 트라이어드 = #11 · b7 · b9', () => {
+    expect(rhRoles('G7', 'Db')).toEqual(['#11', 'b7', 'b9']);
+  });
+});
