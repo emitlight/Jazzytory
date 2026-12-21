@@ -2855,11 +2855,11 @@ export const MODULES_L6L8: Module[] = [
           + '\n\n완성한 뒤에는 반드시 자기가 그 선율로 솔로해 본다. 선율을 치고 곧바로 즉흥으로 넘어갔을 때 어색하면, 선율이 그 진행 위에서 자연스럽지 않은 것이다. 작곡과 연주를 분리하지 않는 것이 재즈 작곡의 조건이며, 연주해 보지 않고 완성했다고 판단하면 대개 무대에서 다시 고치게 된다.',
         examples: [
           {
-            label: '리듬 체인지 A 섹션 진행',
+            label: '리듬 체인지 A 섹션 앞 네 마디 — 한 마디에 한 코드로 펼침',
             chords: ['Bb∆7', 'G7', 'C-7', 'F7', 'D-7', 'G7', 'C-7', 'F7'],
             key: 'Bb',
             voicing: 'rootless-a',
-            caption: '이 위에 2~3음짜리 모티프 하나를 만들고 반복·변형한다.',
+            caption: '실제 곡은 한 마디에 두 코드(Bb∆7 G-7 | C-7 F7 | D-7 G7 | C-7 F7)이고 둘째 코드는 G7로도 친다. 이 위에 2~3음짜리 모티프 하나를 만들고 반복·변형한다.',
           },
           {
             label: '브리지 — 화성 리듬이 느려진다',
@@ -2981,7 +2981,7 @@ export const MODULES_L6L8: Module[] = [
         tempoRange: [140, 200],
         days: 10,
         axis: ['melody', 'form', 'ear'],
-        labLink: '/lab/progression?tune=t-rhythm-changes-bb&mode=compose',
+        labLink: '/lab/progression?tune=t-rhythm-changes-bb',
       },
       {
         id: 'd-l8-02-harmonic-rhythm-first',
@@ -2992,7 +2992,7 @@ export const MODULES_L6L8: Module[] = [
         tempoRange: [60, 140],
         days: 14,
         axis: ['harmony', 'form'],
-        labLink: '/lab/progression?mode=compose-blank',
+        labLink: '/lab/progression',
       },
       {
         id: 'd-l8-02-leadsheet-test',
@@ -3003,7 +3003,7 @@ export const MODULES_L6L8: Module[] = [
         tempoRange: [80, 200],
         days: 10,
         axis: ['form', 'repertoire'],
-        labLink: '/lab/progression?mode=leadsheet',
+        labLink: '/lab/progression',
       },
     ],
     repertoire: ['t-rhythm-changes-bb', 't-blues-f', 't-jz-modal-study'],

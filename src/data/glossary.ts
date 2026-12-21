@@ -296,7 +296,7 @@ export const GLOSSARY: GlossaryEntry[] = [
     termEn: 'rhythm changes',
     definition:
       '「I Got Rhythm」의 화성 골격을 가져다 쓰는 32마디 AABA 진행. 블루스와 함께 잼 세션의 공통어이며, A 파트의 I-vi-ii-V 순환과 B 파트의 도미넌트 사이클을 따로 연습한다.',
-    example: 'A 파트(Bb조): `Bb∆7 | G7 | C-7 | F7` 순환 / B 파트: `D7 | G7 | C7 | F7`',
+    example: 'A 파트(Bb조) 앞 네 마디: `Bb∆7 G-7 | C-7 F7 | D-7 G7 | C-7 F7`(둘째 코드는 G7로도 친다) / B 파트: `D7 | D7 | G7 | G7 | C7 | C7 | F7 | F7`',
     relatedModules: ['m-l8-02-composition', 'm-l8-03-repertoire-building'],
   },
   {
@@ -650,7 +650,7 @@ export const GLOSSARY: GlossaryEntry[] = [
     termEn: 'motif',
     aka: ['동기'],
     definition:
-      '솔로를 끌고 가는 최소 단위의 아이디어. 대개 3~5음이며, 음정보다 리듬이 정체성을 만든다. 하나를 정해 코러스 내내 붙잡고 있으면 즉흥에 구조가 생긴다.',
+      '솔로를 끌고 가는 최소 단위의 아이디어. 대개 2~5음이며, 음정보다 리듬이 정체성을 만든다. 하나를 정해 코러스 내내 붙잡고 있으면 즉흥에 구조가 생긴다.',
     example: '4분음표 세 개로 된 상행 3음형을 정하고 코드가 바뀔 때마다 음만 바꾼다.',
     relatedModules: ['m-l4-03-motivic-development', 'm-l8-01-personal-vocabulary'],
   },
