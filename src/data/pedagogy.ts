@@ -533,7 +533,7 @@ export const TEACHING_METHODS: TeachingMethod[] = [
     name: '이동도 솔페주와 리듬 음절',
     nameEn: 'Movable-Do Solfège and Rhythmic Syllables',
     teacher: 'Steve Prosser 외 버클리 프레스 이어트레이닝 교재 집필진',
-    era: '1990년대 이후 출판된 버클리 프레스 이어트레이닝 교재 기준',
+    era: '버클리 프레스 이어트레이닝 교재 기준(Steve Prosser, Essential Ear Training 등)',
     lineage: '버클리 이어트레이닝 과정 계열',
     thesis:
       '음정과 리듬은 이름표로 외우는 것이 아니라 조성 안의 기능으로 들어야 하며, 이동도(movable do) 솔페주와 리듬 음절은 그 기능을 즉시 발음할 수 있게 만드는 장치다.',

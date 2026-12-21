@@ -3083,7 +3083,7 @@ export const MODULES_L6L8: Module[] = [
         body:
           '`t-autumn-leaves` 를 악보 없이 친다고 하자. 실제로 외워야 하는 것은 네 가지다. (1) **화성 골격** — 조성, 주요 케이던스, 섹션별 도착 코드. (2) **형식** — 몇 마디짜리 몇 섹션인지, 반복과 변화 지점. (3) **선율** — 부를 수 있는가. (4) **운지와 손 모양** — 손이 자동으로 가는 자리. 네 층은 따로 무너진다. 무대에서 막히는 대부분의 경우는 운지만 외웠고 화성 골격이 없기 때문이다.\n\n'
           + '확인 방법도 층마다 다르다. 화성 골격은 **건반 없이 말로 서술**해 본다 — "G 마이너, A 섹션은 ii‑V‑I 로 B♭ 에 도착, 그다음 마이너 ii‑V 로 G 마이너". 30초 안에 못 하면 그 층이 없는 것이다. 형식은 **마디를 세면서 손뼉**으로 확인한다. 선율은 **소리 내어 부른다.** 운지는 마지막이며, 앞의 세 층이 있으면 운지가 흔들려도 복구할 수 있다.\n\n'
-          + '가장 흔한 실수는 **순서를 거꾸로 하는 것**이다. 악보를 보고 반복해 치다 보면 손이 외운다. 그 상태에서 조명이 바뀌거나 긴장하면 손이 멈추고, 돌아갈 곳이 없다. 반대로 화성 골격부터 외우면 어디서 막혀도 다음 도착 코드로 건너뛸 수 있다. **화성 → 형식 → 선율 → 운지** 순서로 외운다.\n\n'
+          + '흔한 실수 하나는 **순서를 거꾸로 하는 것**이다. 악보를 보고 반복해 치다 보면 손이 외운다. 그 상태에서 조명이 바뀌거나 긴장하면 손이 멈추고, 돌아갈 곳이 없다. 반대로 화성 골격부터 외우면 어디서 막혀도 다음 도착 코드로 건너뛸 수 있다. **화성 → 형식 → 선율 → 운지** 순서로 외운다.\n\n'
           + '이조는 암보의 최종 시험이다. 원래 키가 아닌 키에서 연주하려면 운지 기억이 통하지 않고 화성 골격만 남는다. 한 곡을 반음 위와 4도 위에서 쳐 보라. 되면 그 곡을 진짜로 아는 것이고, 안 되면 손만 외운 것이다. 무대에서 관악기 주자가 다른 키를 요구하는 상황은 실제로 자주 일어난다.',
         examples: [
           {
@@ -3170,7 +3170,7 @@ export const MODULES_L6L8: Module[] = [
         tempoRange: [60, 200],
         days: 14,
         axis: ['form', 'harmony', 'ear', 'repertoire'],
-        labLink: '/lab/ear?mode=form-recall',
+        labLink: '/lab/progression?tune=t-autumn-leaves',
       },
       {
         id: 'd-l8-03-random-call',
@@ -3181,7 +3181,7 @@ export const MODULES_L6L8: Module[] = [
         tempoRange: [120, 200],
         days: 21,
         axis: ['repertoire', 'form'],
-        labLink: '/lab/metronome?mode=random-call',
+        labLink: '/lab/metronome?bpm=140',
       },
       {
         id: 'd-l8-03-transpose-test',
@@ -3192,7 +3192,7 @@ export const MODULES_L6L8: Module[] = [
         tempoRange: [100, 160],
         days: 21,
         axis: ['harmony', 'repertoire', 'technique'],
-        labLink: '/lab/progression?mode=transpose-test',
+        labLink: '/lab/voicing?style=rootless-b&prog=A%C3%B87|D7alt|G-7',
       },
     ],
     repertoire: ['t-autumn-leaves', 't-all-the-things-you-are', 't-alone-together'],
