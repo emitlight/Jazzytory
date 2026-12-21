@@ -279,6 +279,16 @@ export function buildPlayalong(bars: FlatBar[], opts: PlayalongOptions): Playalo
 }
 
 /** 단일 진행(랩용)을 마디 배열로 */
+/** 마디마다 코드 목록이 다른 진행(한 마디에 두 코드 등)을 마디 배열로 — 박은 고르게 나눈다 */
+export function chordListsToBars(barChords: string[][]): FlatBar[] {
+  return barChords.map((chords, i) => ({
+    chords,
+    beats: splitEvenly(4, chords.length),
+    barInSection: i + 1,
+    absoluteBar: i,
+  }));
+}
+
 export function progressionToBars(symbols: string[], chordsPerBar = 1): FlatBar[] {
   const out: FlatBar[] = [];
   for (let i = 0; i < symbols.length; i += chordsPerBar) {

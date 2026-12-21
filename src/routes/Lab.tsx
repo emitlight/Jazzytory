@@ -4,7 +4,8 @@ import { parseChord, transposeChord, chordSymbol, noteName, toFrequency } from '
 import { voiceProgression, VOICING_META } from '../lib/voicing';
 import { analyzeProgression, summarizeCadences, guessKey } from '../lib/analysis';
 import { chordScale } from '../lib/scales';
-import { progressionToBars } from '../lib/playalong';
+import { chordListsToBars, flattenChart } from '../lib/playalong';
+import { TUNES } from '../data';
 import { ensureAudio, strikeChord, Transport as AudioTransport, swingRatio } from '../lib/audio';
 import type { VoicingStyleId } from '../data/types';
 import type { ScheduledEvent, Instrument } from '../lib/audio';
@@ -191,26 +192,36 @@ function VoicingLab() {
 function ProgressionLab() {
   const [params] = useSearchParams();
   const { state, update } = useApp();
-  const [progInput, setProgInput] = useState(params.get('prog')?.replace(/\|/g, ' ') ?? 'D-7 G7 C∆7 C∆7');
-  const [keyOf, setKeyOf] = useState(params.get('key') ?? '');
+  // 드릴의 「랩에서 연습」 링크는 ?tune=<곡 id> 로 온다 — 곡 차트를 마디 구분(|)째 불러온다
+  const linkedTune = TUNES.find((t) => t.id === params.get('tune'));
+  const [progInput, setProgInput] = useState(
+    params.get('prog')?.replace(/\|/g, ' ')
+      ?? (linkedTune ? flattenChart(linkedTune.sections).map((b) => b.chords.join(' ')).join(' | ') : 'D-7 G7 C∆7 C∆7'),
+  );
+  const [keyOf, setKeyOf] = useState(params.get('key') ?? linkedTune?.key ?? '');
   const [playingBar, setPlayingBar] = useState<number | null>(null);
   const [selected, setSelected] = useState<number>(0);
 
-  const symbols = useMemo(
-    () => progInput.split(/[\s|,]+/).map((s) => s.trim()).filter(Boolean),
-    [progInput],
-  );
+  // | 가 있으면 | 사이가 한 마디(여러 코드 가능), 없으면 코드 하나가 한 마디
+  const barChords = useMemo(() => {
+    const split = (s: string) => s.split(/[\s,]+/).map((x) => x.trim()).filter(Boolean);
+    return progInput.includes('|')
+      ? progInput.split('|').map(split).filter((b) => b.length)
+      : split(progInput).map((c) => [c]);
+  }, [progInput]);
+  const symbols = useMemo(() => barChords.flat(), [barChords]);
+  const barOfSymbol = useMemo(() => barChords.flatMap((b, i) => b.map(() => i)), [barChords]);
   const detectedKey = useMemo(() => keyOf || guessKey(symbols), [keyOf, symbols]);
   const analysis = useMemo(() => analyzeProgression(symbols, detectedKey), [symbols, detectedKey]);
   const cadences = useMemo(() => summarizeCadences(analysis), [analysis]);
-  const bars = useMemo(() => progressionToBars(symbols, 1), [symbols]);
+  const bars = useMemo(() => chordListsToBars(barChords), [barChords]);
 
   return (
     <div className="stack stack-16">
       <div className="panel stack stack-12">
         <div className="row" style={{ gap: 12, alignItems: 'flex-end' }}>
           <div className="field" style={{ flex: 1, minWidth: 220 }}>
-            <label htmlFor="prog2">코드 진행 — 마디당 코드 하나</label>
+            <label htmlFor="prog2">코드 진행 — 마디당 코드 하나 (| 로 마디를 나누면 한 마디에 여러 코드)</label>
             <input id="prog2" type="text" className="mono" value={progInput}
               onChange={(e) => setProgInput(e.target.value)} />
           </div>
@@ -251,9 +262,9 @@ function ProgressionLab() {
         <div className="ls-bars">
           {analysis.map((a, i) => (
             <button key={i} type="button"
-              className={`ls-bar${selected === i ? ' active' : ''}${playingBar === i ? ' playing' : ''}`}
+              className={`ls-bar${selected === i ? ' active' : ''}${playingBar === barOfSymbol[i] ? ' playing' : ''}`}
               onClick={() => setSelected(i)}>
-              <span className="ls-bar-num">{i + 1}</span>
+              <span className="ls-bar-num">{barOfSymbol[i] + 1}</span>
               <span className="ls-chord">{symbols[i]}</span>
               <span className="roman">{a.roman}</span>
               {a.cadenceGroup !== undefined && <span className="ls-cadence" style={{ width: '100%' }} />}

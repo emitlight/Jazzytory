@@ -254,7 +254,7 @@ export const TEACHING_METHODS: TeachingMethod[] = [
     name: '한 번에 하나의 매개변수만 바꾼다',
     nameEn: 'Isolating One Parameter at a Time',
     teacher: 'Hal Crook (할 크룩)',
-    era: '1990년대~현재, 교재와 대학 교습',
+    era: '1980년대 후반~현재, 버클리 음대 교습과 교재',
     lineage: '보스턴 계열 즉흥 교수법 · 매개변수 기반 연습',
     thesis:
       '즉흥 연습은 밀도·음역·리듬 단위·다이내믹·여백 같은 매개변수(parameter) 중 하나만 고정하거나 변화시킬 때 비로소 관찰 가능하고 통제 가능한 기술이 된다.',
@@ -313,7 +313,7 @@ export const TEACHING_METHODS: TeachingMethod[] = [
     name: '연주와 쉼의 비율 (Play / Rest)',
     nameEn: 'The Play / Rest Ratio',
     teacher: 'Hal Crook (할 크룩)',
-    era: '1990년대~현재, 교재와 대학 교습',
+    era: '1980년대 후반~현재, 버클리 음대 교습과 교재',
     lineage: '보스턴 계열 즉흥 교수법 · 프레이즈와 여백',
     thesis:
       '프레이즈를 만드는 것은 소리가 아니라 쉼이며, 쉬는 길이를 미리 정해 놓고 연주할 때 비로소 솔로에 문장 부호가 생긴다.',
