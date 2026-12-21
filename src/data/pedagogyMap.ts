@@ -546,7 +546,7 @@ export const METHOD_APPLICATIONS: MethodApplication[] = [
       minutes: 20,
     },
     expectedShift:
-      '비밥 스케일을 칠 때 추가된 음을 의식적으로 세지 않게 되고, 어느 음에서 시작해도 강박이 코드 톤에 떨어진다.',
+      '비밥 스케일을 칠 때 추가된 음을 의식적으로 세지 않게 되고, 어느 음에서 시작해도 강박에 코드 톤이 오도록 손이 저절로 맞춘다.',
   },
   {
     id: 'ma-l4-01-bebop-scales-baker',
