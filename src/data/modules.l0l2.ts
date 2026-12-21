@@ -1314,7 +1314,7 @@ export const MODULES_L0L2: Module[] = [
             chords: ['C-7', 'F7', 'Bb∆7', 'Eb∆7', 'Aø7', 'D7b9', 'G-7', 'G-7'],
             key: 'Bb',
             voicing: 'shell-b',
-            caption: '앞 네 마디는 Bb 장조 ii-V-I, 뒤 네 마디는 G 마이너 ii-V-i.',
+            caption: '앞 네 마디는 Bb 장조 ii-V-I 에 Eb∆7, 뒤 네 마디는 G 마이너 ii-V-i.',
           },
         ],
         pitfalls: [
