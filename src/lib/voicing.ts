@@ -89,6 +89,8 @@ function pick(chord: Chord, degree: number, fallbackAlter = 0): DegPick {
   if (degree === 7) {
     const sixth = chord.degrees.find((d) => d.degree === 6);
     if (sixth) return { degree: 6, alter: sixth.alter };
+    // 3화음에 b7 을 채우면 도미넌트가 된다(리듬 체인지 Bb/F 가 Bb9 로 울림) — 6음으로 채운다
+    if (chord.quality === 'maj' || chord.quality === 'min') return { degree: 6, alter: 0 };
   }
   // 3음이 없으면 sus 음
   if (degree === 3) {

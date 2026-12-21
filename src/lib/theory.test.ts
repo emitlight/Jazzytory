@@ -470,3 +470,10 @@ describe('어퍼 스트럭처 트라이어드 지정', () => {
     expect(rhRoles('G7', 'Db')).toEqual(['#11', 'b7', 'b9']);
   });
 });
+
+describe('3화음 · 슬래시 코드', () => {
+  it('3화음은 b7 대신 6음으로 채운다(Bb/F 가 도미넌트로 울리지 않게)', () => {
+    const v = makeVoicing(parseChord('Bb/F')!, 'rootless-a');
+    expect(v.notes.map((n) => n.role)).not.toContain('b7');
+  });
+});

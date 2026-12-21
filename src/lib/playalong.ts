@@ -103,12 +103,17 @@ export function walkBar(
   if (!first) return Array.from({ length: beatsPerBar }, () => prevMidi);
 
   // 1박: 루트 (2코드 마디가 아니면 가끔 5음/3음으로 변화)
-  const rootM = nearest(first.root, prevMidi);
+  // 슬래시 코드(Bb/F)는 적힌 베이스음을 친다
+  const rootM = nearest(first.bass ?? first.root, prevMidi);
   const twoChords = bar.chords.length > 1;
   let cur = rootM;
+  // 난수는 슬래시 코드에서도 같은 만큼 소비해 같은 시드의 다른 마디 결과가 바뀌지 않게 한다
   if (!twoChords && Math.random() < 0.22) {
     const tones = chordToneMidis(first, prevMidi).filter((m) => m !== rootM);
-    if (tones.length) cur = tones[Math.floor(Math.random() * tones.length)];
+    if (tones.length) {
+      const alt = tones[Math.floor(Math.random() * tones.length)];
+      if (!first.bass) cur = alt;
+    }
   }
   line.push(cur);
 
@@ -137,7 +142,7 @@ export function walkBar(
       cur = fold(cur);
       // 마디 안에서 코드가 바뀌는 박은 그 코드의 근음 — V7→I 도약 · subV7 반음 하행이 들려야 한다.
       // 위의 난수는 그대로 소비해 같은 시드의 다른 마디 결과가 바뀌지 않게 한다.
-      if (twoChords && symbol !== chordAtBeat(bar, b - 1)) cur = nearest(chord.root, before);
+      if (twoChords && symbol !== chordAtBeat(bar, b - 1)) cur = nearest(chord.bass ?? chord.root, before);
     }
     line.push(cur);
   }
@@ -199,7 +204,7 @@ export function buildPlayalong(bars: FlatBar[], opts: PlayalongOptions): Playalo
   for (let i = 0; i < bars.length; i++) {
     const nextBar = bars[(i + 1) % bars.length];
     const nextChord = parseChord(nextBar.chords[0]);
-    const nextRoot = nextChord ? toMidi(nextChord.root) + tr : null;
+    const nextRoot = nextChord ? toMidi(nextChord.bass ?? nextChord.root) + tr : null;
     const line = walkBar(
       { ...bars[i], chords: bars[i].chords },
       nextRoot === null ? null : ((nextRoot - 28) % 12) + 28,

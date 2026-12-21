@@ -22,7 +22,7 @@ export const TEACHING_METHODS: TeachingMethod[] = [
     name: '화성은 움직임이다 — 6th 디미니시 체계',
     nameEn: 'Harmony as Movement — the Sixth-Diminished Scale System',
     teacher: 'Barry Harris (배리 해리스)',
-    era: '1970년대~2021년, 뉴욕과 유럽의 공개 워크숍',
+    era: '1970년대~2021년, 공개 워크숍',
     lineage: '디트로이트 밥 계보 · 구전 워크숍 전통',
     thesis:
       '코드는 이름이 붙은 정지 화면이 아니라 6음 화음(sixth chord)과 감7화음(diminished 7th)이 번갈아 나타나는 하나의 스케일 위의 한 순간이므로, 화성은 목록이 아니라 움직임으로 배워야 한다.',
