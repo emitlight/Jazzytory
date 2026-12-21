@@ -365,7 +365,7 @@ export const TEACHING_METHODS: TeachingMethod[] = [
     name: '한 번에 하나, 완전히 될 때까지',
     nameEn: 'One Concept at a Time, to Mastery',
     teacher: 'Charlie Banacos (찰리 바나코스)',
-    era: '1960년대 후반~2009년, 보스턴 일대의 개인 레슨과 우편 통신 레슨',
+    era: '1950년대 말~2009년, 보스턴 일대의 개인 레슨과 우편 통신 레슨',
     lineage: '보스턴 개인 교습 전통 · 청음 중심 숙달 학습',
     thesis:
       '한 가지 과제를 완전히 자동화될 때까지 붙들고 그 전에는 다음 과제를 열지 않는 것이, 진도를 늦추는 방법이 아니라 가장 빠른 길이다.',
