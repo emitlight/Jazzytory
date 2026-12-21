@@ -731,7 +731,7 @@ export const GLOSSARY: GlossaryEntry[] = [
     aka: ['당김음'],
     definition:
       '강박이 아닌 자리에 음을 놓아 박의 무게를 옮기는 것. 재즈 컴핑 리듬의 기본 재료이며, 같은 화음도 어디에 놓느냐에 따라 전혀 다르게 들린다.',
-    example: '`C∆7` 을 1박이 아니라 4박 뒤의 8분음표에 얹는다(찰스턴 리듬).',
+    example: '`C∆7` 을 1박이 아니라 앞 마디 4박 뒤의 8분음표에 얹는다(앞당김).',
     relatedModules: ['m-l2-04-comping-rhythm', 'm-l4-05-rhythmic-displacement'],
   },
   {
