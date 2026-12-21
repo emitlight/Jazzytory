@@ -433,7 +433,7 @@ export const VIDEOS: VideoResource[] = [
     videoId: null,
     verified: false,
     searchQuery: 'Jazzduets forward motion target note resolution jazz improvisation phrasing exercises',
-    takeaway: '프레이즈를 마디 첫 박이 아니라 다음 마디의 코드 톤에 착지하도록 설계해 연주할 수 있다.',
+    takeaway: '프레이즈를 마디 안에서 끝내지 않고 다음 마디의 코드 톤에 착지하도록 설계해 연주할 수 있다.',
     lang: 'en',
     relatedModules: ['m-l3-05-forward-motion'],
   },
