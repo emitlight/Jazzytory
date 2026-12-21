@@ -71,7 +71,10 @@ function nearest(pcNote: Note, aroundMidi: number): number {
   let m = toMidi(pcNote);
   while (m < aroundMidi - 6) m += 12;
   while (m > aroundMidi + 6) m -= 12;
-  return Math.max(BASS_LO, Math.min(BASS_HI, m));
+  // 음역 밖이면 다른 음으로 바꾸지 말고 옥타브를 옮긴다(예전엔 C1 이 E1 으로 눌려 틀린 음이 났다)
+  while (m < BASS_LO) m += 12;
+  while (m > BASS_HI) m -= 12;
+  return m;
 }
 
 function chordToneMidis(chord: Chord, aroundMidi: number): number[] {
