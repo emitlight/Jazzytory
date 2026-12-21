@@ -181,7 +181,8 @@ export interface PlayalongOptions {
   /** 컴핑 리듬 고정(교재 예시용) — 주면 무작위 패턴 대신 이 리듬만 친다 */
   compRhythm?: (bar: FlatBar) => [number, number][];
   /** 컴핑 보이싱 고정 — 없으면 마디마다 루트리스 A · B 를 번갈아 */
-  compStyle?: 'rootless-a' | 'rootless-b';
+  /** shell = 근음+3음+7음(5도 진행에서 A · B 가 번갈아 성부가 이어지게) · guide-tones = 3음 · 7음만 */
+  compStyle?: 'rootless-a' | 'rootless-b' | 'shell' | 'shell-a' | 'shell-b' | 'guide-tones';
   volume?: { bass: number; piano: number; drums: number };
 }
 
@@ -272,9 +273,19 @@ export function buildPlayalong(bars: FlatBar[], opts: PlayalongOptions): Playalo
         const symbol = chordAtBeat(bar, Math.min(beatsPerBar - 1, Math.floor(actual)));
         const chord = parseChord(symbol);
         if (!chord) continue;
-        const style = opts.compStyle ?? (index % 2 === 0 ? 'rootless-a' : 'rootless-b');
+        // 셸은 근음의 5도권 위치로 A · B 를 정한다 — D-7 G7 C∆7 이 1-3-7 · 1-7-3 · 1-3-7 로 번갈아 이어진다
+        const fifths = ((((toMidi(chord.root) % 12) + 12) % 12) * 5) % 12;
+        const style = opts.compStyle === 'shell' ? (fifths % 2 === 0 ? 'shell-a' : 'shell-b')
+          : opts.compStyle ?? (index % 2 === 0 ? 'rootless-a' : 'rootless-b');
         const v = makeVoicing(chord, style, { targetBottom: 52 });
-        v.notes.forEach((n, i) => {
+        // 가이드 톤 반주 = 3음 · 7음을 E3~Eb4 한 옥타브 안에 고정 — 5도 진행에서 두 줄이 반음 · 온음으로 이어진다
+        const notes = opts.compStyle !== 'guide-tones' ? v.notes : v.notes.map((n) => {
+          let o = n.note.octave;
+          while (toMidi({ ...n.note, octave: o }) < 52) o++;
+          while (toMidi({ ...n.note, octave: o }) > 63) o--;
+          return { ...n, note: { ...n.note, octave: o } };
+        });
+        notes.forEach((n, i) => {
           events.push({
             beat: actual + i * 0.006,
             inst: 'piano',
