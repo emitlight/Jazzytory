@@ -157,6 +157,8 @@ export interface ConceptExample {
   key?: string;
   /** 어떤 보이싱으로 보여줄지 */
   voicing?: VoicingStyleId;
+  /** 코드마다 다른 보이싱(A · B 교대처럼) — 있으면 voicing 보다 우선 */
+  voicings?: VoicingStyleId[];
   caption?: string;
 }
 

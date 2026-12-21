@@ -280,7 +280,7 @@ export default function Lesson() {
                                 symbol={ch}
                                 keyOf={ex.key}
                                 nextSymbol={ex.chords[j + 1]}
-                                voicingStyle={ex.voicing ?? 'shell-a'}
+                                voicingStyle={ex.voicings?.[j] ?? ex.voicing ?? 'shell-a'}
                               />
                             </div>
                           ))}
