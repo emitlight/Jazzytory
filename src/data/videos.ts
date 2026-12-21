@@ -627,12 +627,12 @@ export const VIDEOS: VideoResource[] = [
   },
   {
     id: 'v-l6-02',
-    title: '쿼탈 보이싱과 So What 보이싱',
+    title: 'So What 보이싱',
     channel: 'PianoGroove',
-    videoId: 'oioFlrb3Bu8',
+    videoId: 'qhLyI4xGWnA', // oEmbed 「'So What' Jazz Chord Voicing Piano」 — 옛 oioFlrb3Bu8 은 세 음 쿼탈 영상이라 바꿈
     verified: true,
-    searchQuery: 'PianoGroove quartal voicings So What voicing jazz piano fourths tutorial',
-    takeaway: '4도 세 개 위에 장3도를 얹은 5성 보이싱을 잡고, 도리안 스케일을 따라 평행 이동할 수 있다.',
+    searchQuery: 'PianoGroove So What jazz chord voicing piano',
+    takeaway: '4도 세 개 위에 장3도를 얹은 5성 보이싱(So What 보이싱)을 손에 잡을 수 있다.',
     prereq: '도리안 모드, 5성 보이싱 손 벌림',
     lang: 'en',
     relatedModules: ['m-l6-02-quartal-voicings'],

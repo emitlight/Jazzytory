@@ -204,7 +204,8 @@ export function makeVoicing(chord: Chord, style: VoicingStyleId, opts: VoicingOp
     }
     case 'quartal': {
       // So What 보이싱: 완전4도 3개 + 장3도. 마이너/모달에 최적
-      const base = chord.quality.startsWith('min') || chord.quality === 'min7' ? pick(chord, 5) : third;
+      // 마이너 · sus 는 5음부터 — D7sus4 = A D G C E(5 · 1 · 4 · b7 · 9). 4음부터 쌓으면 단3도 F · b13 Bb 이 섞여 D-11 로 들린다
+      const base = chord.quality.startsWith('min') || chord.quality === 'min7' || chord.quality === 'dom7sus4' ? pick(chord, 5) : third;
       const bottom = opts.targetBottom ?? C3 + 5;
       const start = placeInRange(degreeFrom(chord.root, base.degree, base.alter), bottom, bottom + 11);
       const stack: VoicedNote[] = [{ note: start, role: degreeLabel(base.degree, base.alter), hand: 'L' }];

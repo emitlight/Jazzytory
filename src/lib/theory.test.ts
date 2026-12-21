@@ -477,3 +477,11 @@ describe('3화음 · 슬래시 코드', () => {
     expect(v.notes.map((n) => n.role)).not.toContain('b7');
   });
 });
+
+describe('쿼탈 sus', () => {
+  it('D7sus4 쿼탈은 5음부터 A D G C E — 단3도 F 가 없다', () => {
+    const v = makeVoicing(parseChord('D7sus4')!, 'quartal');
+    const pcs = v.notes.map((n) => noteName(n.note));
+    expect(pcs).toEqual(['A', 'D', 'G', 'C', 'E']);
+  });
+});

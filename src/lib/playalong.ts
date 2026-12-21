@@ -182,7 +182,7 @@ export interface PlayalongOptions {
   compRhythm?: (bar: FlatBar) => [number, number][];
   /** 컴핑 보이싱 고정 — 없으면 마디마다 루트리스 A · B 를 번갈아 */
   /** shell = 근음+3음+7음(5도 진행에서 A · B 가 번갈아 성부가 이어지게) · guide-tones = 3음 · 7음만 */
-  compStyle?: 'rootless-a' | 'rootless-b' | 'shell' | 'shell-a' | 'shell-b' | 'guide-tones';
+  compStyle?: 'rootless-a' | 'rootless-b' | 'shell' | 'shell-a' | 'shell-b' | 'guide-tones' | 'quartal';
   volume?: { bass: number; piano: number; drums: number };
 }
 
