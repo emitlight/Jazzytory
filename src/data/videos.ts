@@ -826,7 +826,7 @@ export const VIDEOS: VideoResource[] = [
     videoId: null,
     verified: false,
     searchQuery: 'Jeremy Siskind jazz recital set list programming performance preparation',
-    takeaway: '템포·조성·분위기가 겹치지 않게 5곡 순서를 짜고, 곡 사이 연결을 미리 설계할 수 있다.',
+    takeaway: '템포·조성·분위기가 겹치지 않게 곡 순서를 짜고 곡 사이 연결을 설계하는 법을 찾아 확인한다.',
     lang: 'en',
     relatedModules: ['m-l8-06-recital', 'm-l8-03-repertoire-building'],
   },
