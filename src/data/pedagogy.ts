@@ -201,7 +201,7 @@ export const TEACHING_METHODS: TeachingMethod[] = [
     name: '포워드 모션 — 프레이즈는 다운비트를 향해 해결된다',
     nameEn: 'Forward Motion — Phrases Resolve To the Downbeat',
     teacher: 'Hal Galper (할 갤퍼)',
-    era: '1980년대~현재, 교재와 공개 마스터클래스',
+    era: '교재(Forward Motion)와 공개 마스터클래스',
     lineage: '밥 프레이징 분석 · 클래식 성부 진행과의 연결',
     thesis:
       '프레이즈는 다운비트에서 시작하는 것이 아니라 다음 다운비트에 놓인 목표음(target note)을 향해 해결되며, 라인의 의미는 출발점이 아니라 도착점이 결정한다.',
