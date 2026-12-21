@@ -71,7 +71,11 @@ function nearest(pcNote: Note, aroundMidi: number): number {
   let m = toMidi(pcNote);
   while (m < aroundMidi - 6) m += 12;
   while (m > aroundMidi + 6) m -= 12;
-  // 음역 밖이면 다른 음으로 바꾸지 말고 옥타브를 옮긴다(예전엔 C1 이 E1 으로 눌려 틀린 음이 났다)
+  return fold(m);
+}
+
+/** 음역 밖이면 다른 음으로 바꾸지 말고 옥타브를 옮긴다(예전엔 C1 이 E1 으로 눌려 틀린 음이 났다) */
+function fold(m: number): number {
   while (m < BASS_LO) m += 12;
   while (m > BASS_HI) m -= 12;
   return m;
@@ -129,7 +133,7 @@ export function walkBar(
       // 가끔 반음 경과음
       if (opts.length && Math.random() < 0.25) cur = opts[0] + direction * 0 + (Math.random() < 0.5 ? -1 : 1);
       else cur = opts[0] ?? cur + direction * 2;
-      cur = Math.max(BASS_LO, Math.min(BASS_HI, cur));
+      cur = fold(cur);
     }
     line.push(cur);
   }
@@ -208,7 +212,7 @@ export function buildPlayalong(bars: FlatBar[], opts: PlayalongOptions): Playalo
       bassLines[index].forEach((m, b) => {
         events.push({
           beat: b, inst: 'bass',
-          freq: toFrequency(midiToNote(Math.max(BASS_LO, Math.min(BASS_HI, m)))),
+          freq: toFrequency(midiToNote(fold(m))),
           duration: 0.92,
           velocity: (b === 0 ? 1 : 0.85) * vol.bass,
         });
