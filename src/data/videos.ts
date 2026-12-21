@@ -804,7 +804,7 @@ export const VIDEOS: VideoResource[] = [
     videoId: null,
     verified: false,
     searchQuery: 'Jazz Piano School record yourself self assessment jazz piano practice feedback',
-    takeaway: '한 코러스를 녹음해 타임·보이싱·프레이즈 종결 세 항목으로 채점하고, 다음 연습 과제를 도출할 수 있다.',
+    takeaway: '찾은 영상에서 한 코러스를 어떤 항목으로 채점하고 다음 연습 과제를 어떻게 정하는지 확인한다.',
     lang: 'en',
     relatedModules: ['m-l8-04-self-critique'],
   },
