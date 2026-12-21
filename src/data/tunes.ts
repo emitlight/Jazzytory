@@ -818,7 +818,7 @@ export const TUNES: Tune[] = [
         label: 'B',
         bars: [
           { chords: ['F∆7'] }, { chords: [] }, { chords: [] }, { chords: [] },          // 17-20
-          { chords: ['D-7'] }, { chords: ['G7'] }, { chords: ['D-7'] }, { chords: ['G7'] }, // 21-24
+          { chords: ['D7'] }, { chords: [] }, { chords: ['D-7'] }, { chords: ['G7'] },     // 21-24
         ],
       },
       {
@@ -831,7 +831,7 @@ export const TUNES: Tune[] = [
     ],
     teaches: [
       'II7#11 (리디안 도미넌트) — 한 코드가 곡 전체의 인상을 결정하는 사례',
-      'AABA 폼에서 브릿지가 IV 로 열렸다가 ii-V 로 되돌아오는 표준 설계',
+      'AABA 폼에서 브릿지가 IV 로 열렸다가 II7(D7)을 거쳐 ii-V 로 되돌아오는 표준 설계',
       '리디안 ♭7 스케일(D-E-F#-G#-A-B-C)을 실제 곡 안에서 사용하기',
       '엘링턴 오케스트라식 컴핑 — 적게 치고 크게 스윙하기',
     ],
