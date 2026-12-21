@@ -639,12 +639,12 @@ export const VIDEOS: VideoResource[] = [
   },
   {
     id: 'v-l6-03',
-    title: '펜타토닉 중첩: 코드 밖의 펜타토닉을 얹기',
+    title: '맥코이 타이너식 펜타토닉 릭',
     channel: 'Noah Kellman',
     videoId: 'lZEGuKSl0ZQ',
     verified: true,
     searchQuery: 'Noah Kellman pentatonic superimposition modern jazz piano improvisation',
-    takeaway: '`C-7` 위에 Eb·Bb·F 펜타토닉을 번갈아 얹어 같은 코드에서 세 가지 색을 낼 수 있다.',
+    takeaway: '영상의 릭을 `C-7` 위에서 Eb·Bb·F 메이저 펜타토닉 세 자리로 옮겨 쳐 보며 같은 코드의 세 가지 색을 찾는다.', // oEmbed 제목 「Sick Pentatonic Licks: 0-McCoy Tutorial!」
     prereq: '5음 음계 12키 운지',
     lang: 'en',
     relatedModules: ['m-l6-03-pentatonic-superimposition'],
