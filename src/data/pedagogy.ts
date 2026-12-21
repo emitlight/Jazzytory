@@ -590,7 +590,7 @@ export const TEACHING_METHODS: TeachingMethod[] = [
     name: '리듬 섹션은 혼자 배우는 것이 아니라 과목이다',
     nameEn: 'The Rhythm Section as a Course, Not a Solo Skill',
     teacher: 'Berklee Press 프랙티스 메소드 집필진 (버클리 앙상블 교육과정 기반)',
-    era: '1990년대 이후 대학 재즈 프로그램의 표준 형식',
+    era: 'Berklee Press 프랙티스 메소드 교재 · 대학 앙상블 수업 전통',
     lineage: '대학 재즈 프로그램의 앙상블·랩(lab) 수업 전통',
     thesis:
       '컴핑·타임·역할 분담은 개인 연습실이 아니라 실제 밴드 안에서 자기 역할을 맡을 때만 배워지므로, 리듬 섹션 자체가 하나의 과목으로 다루어져야 한다.',
