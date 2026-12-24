@@ -1810,8 +1810,8 @@
   "moduleId": "m-l0-03-keyboard-geography",
   "title": "건반 지형과 재즈식 운지",
   "summary": "검은건반 묶음을 지도 삼아 12개 루트를 보지 않고 찾고, 엄지 넘기기 대신 위치 이동으로 움직이는 재즈식 손을 만든다. 손 건강 원칙도 여기서 정한다",
-  "src": "https://emitlight.github.io/jazzytory-media-l0/v/m-l0-03-keyboard-geography.mp4?v=3",
-  "poster": "https://emitlight.github.io/jazzytory-media-l0/v/m-l0-03-keyboard-geography.jpg?v=3",
+  "src": "https://emitlight.github.io/jazzytory-media-l0/v/m-l0-03-keyboard-geography.mp4?v=4",
+  "poster": "https://emitlight.github.io/jazzytory-media-l0/v/m-l0-03-keyboard-geography.jpg?v=4",
   "durationSec": 1256,
   "chapters": [
    {
@@ -2674,7 +2674,7 @@
    }
   ],
   "publishedAt": "2026-10-17",
-  "version": 3
+  "version": 4
  },
  {
   "id": "lec-m-l1-01-chord-symbols",
