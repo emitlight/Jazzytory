@@ -8914,8 +8914,8 @@
   "moduleId": "m-l2-01-rootless",
   "title": "루트리스 보이싱 A/B",
   "summary": "루트를 베이스에게 넘기고 왼손을 3·5·7·9 네 음으로 재편한 뒤, 최상성 연결로 A와 B 포지션을 고르는 법",
-  "src": "https://emitlight.github.io/jazzytory-media-l2/v/m-l2-01-rootless.mp4?v=7",
-  "poster": "https://emitlight.github.io/jazzytory-media-l2/v/m-l2-01-rootless.jpg?v=7",
+  "src": "https://emitlight.github.io/jazzytory-media-l2/v/m-l2-01-rootless.mp4?v=8",
+  "poster": "https://emitlight.github.io/jazzytory-media-l2/v/m-l2-01-rootless.jpg?v=8",
   "durationSec": 1350,
   "chapters": [
    {
@@ -9002,7 +9002,7 @@
    },
    {
     "t": 54.21,
-    "text": "첫째, 디 마이너 세븐, 지 세븐, 씨 메이저 세븐을 루트리스 A와 B, 두 포지션으로 12키 모두에서 칩니다."
+    "text": "첫째, D-7, G7, C∆7을 루트리스 A와 B, 두 포지션으로 12키 모두에서 칩니다."
    },
    {
     "t": 62.33,
@@ -9894,7 +9894,7 @@
    }
   ],
   "publishedAt": "2026-10-17",
-  "version": 7
+  "version": 8
  },
  {
   "id": "lec-m-l2-02-guide-tone-lines",
